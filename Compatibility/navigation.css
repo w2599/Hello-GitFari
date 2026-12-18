@@ -1,0 +1,59 @@
+/* 页面脚本未能启动时，由已存在的按钮控制全站导航。 */
+@media (max-width: 1011.98px) {
+    [data-gitfari-expanded="false"] { display: none !important }
+    /* 展开后让关闭按钮和长菜单一起停留在视口内，避免被仓库的吸顶栏遮挡。 */
+    header[data-marketing-header]:has([data-gitfari-expanded="true"]) {
+        position: fixed !important;
+        inset: 0 0 auto;
+        z-index: 110 !important;
+    }
+    header[data-marketing-header] [data-gitfari-expanded="true"] {
+        position: fixed !important;
+        inset: 0;
+        height: 100%;
+        background: var(--MarketingHeader-canvas-default, Canvas);
+        visibility: visible !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    [data-gitfari-expanded="true"] > div { overflow-y: auto; overscroll-behavior: contain }
+}
+
+.gitfari-sidebar-button.btn { display: none }
+@media (max-width: 767.98px) {
+    .gitfari-sidebar-button.btn {
+        display: inline-grid;
+        place-items: center;
+        padding: 0;
+        width: 32px;
+        height: 32px;
+        margin-right: 6px;
+        vertical-align: middle;
+    }
+    .gitfari-sidebar-button::before {
+        content: '';
+        width: 16px;
+        height: 14px;
+        border-radius: 3px;
+        border: 1.5px solid currentColor;
+        background: linear-gradient(currentColor, currentColor) 4px 0 / 1.5px 100% no-repeat;
+    }
+}
+dialog.gitfari-navigation {
+    padding: 0;
+    border: none;
+    margin: 0;
+    width: min(85vw, 340px);
+    max-height: 100dvh;
+    background: var(--bgColor-default, Canvas);
+    color: var(--fgColor-default, CanvasText);
+}
+dialog.gitfari-navigation::backdrop { background: rgba(31, 35, 40, .4) }
+dialog.gitfari-navigation > aside {
+    display: flex !important;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    height: 100dvh;
+    overflow: auto;
+}

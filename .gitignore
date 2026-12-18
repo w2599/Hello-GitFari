@@ -3,3 +3,5 @@ packages/
 .DS_Store
 worker/
 node_modules/
+update.sh
+update.json

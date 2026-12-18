@@ -1,0 +1,60 @@
+/* 补充的提交信息与原有 History 按钮共用一行。 */
+[data-gitfari] .gitfari-latest { min-width: 0 }
+[data-gitfari] .gitfari-latest > *,
+[data-gitfari] .react-directory-row-commit-cell a {
+    display: block;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+[data-gitfari] .gitfari-latest a,
+[data-gitfari] time { color: var(--fgColor-muted, #59636e); font-size: 12px }
+[data-gitfari] time { white-space: nowrap }
+[data-gitfari] [data-testid="branch-info-bar"] { overflow-wrap: anywhere }
+
+/* 长列表单独滚动，关闭按钮和分支、标签切换始终可见。 */
+dialog[data-gitfari-menu] {
+    width: min(360px, 92vw);
+    max-height: 80vh;
+    overflow: auto;
+    margin: auto;
+    background: var(--bgColor-default, Canvas);
+    color: var(--fgColor-default, CanvasText);
+    border-radius: 12px;
+    box-shadow: 0 12px 48px #0003;
+}
+dialog[data-gitfari-menu]::backdrop { background: rgba(31, 35, 40, .4) }
+dialog[data-gitfari-menu] input { min-width: 0; font-size: 16px }
+dialog[data-gitfari-menu] .gitfari-refs {
+    max-height: calc(80vh - 132px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+}
+.gitfari-refs a[aria-current]::before { content: '✓ '; color: var(--fgColor-success, #1a7f37) }
+.gitfari-refs button { margin-top: 12px; width: 100% }
+
+@media (max-width: 768px) {
+    [data-gitfari-header] {
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center;
+        gap: 4px;
+    }
+
+    /* 脚本未启动时“查看全部”无法展开，直接显示服务端已有的目录行。 */
+    [data-gitfari] [data-testid="view-all-files-row"],
+    [data-gitfari] button[data-telemetry-action="repo.overview.open_more_actions_menu"] { display: none !important }
+    [data-gitfari] .react-directory-row { display: table-row !important }
+}
+
+/* 保留 GitHub 的栏目标题和分隔线。 */
+.gitfari-section { color: var(--fgColor-muted, #59636e); overflow-wrap: anywhere }
+.gitfari-avatars, .gitfari-legend { display: flex; flex-wrap: wrap; gap: 8px }
+.gitfari-avatars img { display: block; border-radius: 50% }
+.gitfari-languages { display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden }
+.gitfari-legend { column-gap: 16px; margin-top: 10px; font-size: 12px }
+.gitfari-legend strong { color: var(--fgColor-default, #1f2328) }
+.gitfari-legend > * > span {
+    display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px;
+}

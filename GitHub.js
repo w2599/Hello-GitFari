@@ -50,6 +50,27 @@ if (location.origin === 'https://github.com') {
     setMethod('isDisjointFrom', () => require('core-js-pure/es/set/is-disjoint-from'));
 
     require('./WebKit.js')(install);
+
+    // 从样式表加载时开始修复范围查询，独立于仓库页面和脚本的启动状态。
+    if (typeof matchMedia === 'function' && !matchMedia('(width >= 0px)').matches) {
+        require('./Compatibility/media').install();
+    }
+
+    // iOS 16.0–16.3 无法解析 GitHub 通过 import map 引用的模块。
+    if (typeof HTMLScriptElement !== 'undefined' && !HTMLScriptElement.supports?.('importmap')) {
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', restoreDocument, { once: true });
+        } else restoreDocument();
+    }
+}
+
+// 等原页面模块运行完。已启动、没有模块映射或已处理过的页面保持原样。
+function restoreDocument() {
+    if (customElements.get('react-app') || !document.querySelector('script[type="importmap"]') ||
+        document.querySelector('style[data-gitfari-navigation]')) return;
+    require('./Compatibility/navigation')();
+    require('./Compatibility/elements')();
+    require('./Repository')();
 }
 
 // 按能力加载，保留已有实现和原生方法的属性特征。

@@ -1,5 +1,5 @@
 ARCHS = arm64 arm64e
-TARGET := iphone:clang:latest:15.0
+TARGET := iphone:clang:latest:16.0
 THEOS_PACKAGE_SCHEME ?= roothide
 FINALPACKAGE = 1
 INSTALL_TARGET_PROCESSES = MobileSafari
@@ -23,7 +23,7 @@ node_modules/.package-lock.json: package.json package-lock.json
 # 编译时打包并嵌入脚本，Safari 无需读取额外文件。
 before-all:: .theos/GitHub.inc
 
-.theos/GitHub.js: GitHub.js WebKit.js Scripts/bundle.cjs node_modules/.package-lock.json
+.theos/GitHub.js: GitHub.js WebKit.js $(wildcard Repository/*.js Repository/*.css Compatibility/*.js Compatibility/*.css) Scripts/bundle.cjs node_modules/.package-lock.json
 	@mkdir -p $(@D)
 	@node Scripts/bundle.cjs > $@.tmp && mv $@.tmp $@
 
@@ -31,6 +31,10 @@ before-all:: .theos/GitHub.inc
 	@xxd -i < $< > $@.tmp && mv $@.tmp $@
 
 # 随安装包分发所嵌入的第三方代码的许可证。
+GITHUB_COMPONENTS := clipboard-copy include-fragment relative-time
+LICENSES := $(foreach component,$(GITHUB_COMPONENTS),node_modules/@github/$(component)-element/LICENSE)
+LICENSES += node_modules/@oddbird/popover-polyfill/LICENSE node_modules/core-js-pure/LICENSE
+
 after-stage::
 	@mkdir -p "$(THEOS_STAGING_DIR)/usr/share/doc/$(THEOS_PACKAGE_NAME)"
-	@cat node_modules/@oddbird/popover-polyfill/LICENSE node_modules/core-js-pure/LICENSE > "$(THEOS_STAGING_DIR)/usr/share/doc/$(THEOS_PACKAGE_NAME)/copyright"
+	@cat $(LICENSES) > "$(THEOS_STAGING_DIR)/usr/share/doc/$(THEOS_PACKAGE_NAME)/copyright"
