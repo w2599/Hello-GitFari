@@ -1,0 +1,12 @@
+{
+  "name": "hello-gitfari",
+  "private": true,
+  "scripts": {
+    "test": "node --test Tests/GitHub.test.mjs"
+  },
+  "devDependencies": {
+    "@oddbird/popover-polyfill": "0.7.3",
+    "core-js-pure": "3.51.0",
+    "esbuild": "0.28.2"
+  }
+}

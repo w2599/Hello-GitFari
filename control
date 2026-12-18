@@ -1,0 +1,9 @@
+Package: cn.zqbb.hello.gitfari
+Name: Hello GitFari
+Version: 1.1.1
+Architecture: iphoneos-arm64e
+Description: 修复旧版 Safari 打开 GitHub 仓库时内容加载不全、提交时间缺失和菜单无响应的问题。
+Maintainer: zqbb
+Author: zqbb
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 15.0)
